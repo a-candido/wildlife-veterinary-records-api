@@ -18,7 +18,7 @@ Generic veterinary record systems are designed for domestic animals and don't ca
 - **FastAPI** — web framework
 - **SQLAlchemy** — ORM
 - **Pydantic v2** — data validation
-- **SQLite** — database (development)
+- - **SQLite** — database (development). Designed to migrate to PostgreSQL for production use.
 
 ## Project structure
 
@@ -50,6 +50,47 @@ Then visit `http://127.0.0.1:8000/docs` for the interactive API documentation.
 | POST | `/animais/{id}/registros/` | Create a clinical record |
 | GET | `/animais/{id}/registros/` | List clinical records for an animal |
 
+## Example request
+
+**POST** `/animais/`
+
+    {
+      "especie": "Bradypus variegatus",
+      "nome_popular": "Preguiça-comum",
+      "status_conservacao": "LC",
+      "sexo": "FEMEA",
+      "peso_atual_kg": 4.2,
+      "data_retorno_esperada": "2026-10-01",
+      "local_resgate": "Rodovia SP-127, km 45",
+      "data_resgate": "2026-07-15",
+      "data_soltura": null
+    }
+
+Response (201 Created):
+
+    {
+      "id": 1,
+      "especie": "Bradypus variegatus",
+      "nome_popular": "Preguiça-comum",
+      "status_conservacao": "LC",
+      "sexo": "FEMEA",
+      "peso_atual_kg": 4.2,
+      "data_retorno_esperada": "2026-10-01",
+      "local_resgate": "Rodovia SP-127, km 45",
+      "data_resgate": "2026-07-15",
+      "data_soltura": null
+    }
+
+## Next steps
+
+- [ ] Migrate database from SQLite to PostgreSQL for production
+- [ ] Add authentication (JWT)
+- [ ] Add automated tests (pytest)
+- [ ] Separate rescue/release data into its own table
+- [ ] Add pagination metadata to list endpoints
+
 ## Author
 
-Ana Laura Cândido — [GitHub](https://github.com/a-candido)
+## Author
+
+Ana Laura Cândido — [GitHub](https://github.com/a-candido) · [LinkedIn](https://www.linkedin.com/in/analauracandido)
