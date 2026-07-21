@@ -91,6 +91,4 @@ Response (201 Created):
 
 ## Author
 
-## Author
-
 Ana Laura Cândido — [GitHub](https://github.com/a-candido) · [LinkedIn](https://www.linkedin.com/in/analauracandido)
