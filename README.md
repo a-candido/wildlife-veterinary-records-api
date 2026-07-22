@@ -18,7 +18,7 @@ Generic veterinary record systems are designed for domestic animals and don't ca
 - **FastAPI** — web framework
 - **SQLAlchemy** — ORM
 - **Pydantic v2** — data validation
-- - **SQLite** — database (development). Designed to migrate to PostgreSQL for production use.
+- **PostgreSQL** — database
 
 ## Project structure
 
@@ -31,6 +31,11 @@ Generic veterinary record systems are designed for domestic animals and don't ca
     └── main.py       # Application entry point
 
 ## Running locally
+
+Requires a PostgreSQL database running locally.
+
+1. Create a `.env` file based on `.env.example` with your database credentials
+2. Install dependencies and run:
 
     pip install -r requirements.txt
     python create_tables.py
@@ -83,7 +88,7 @@ Response (201 Created):
 
 ## Next steps
 
-- [ ] Migrate database from SQLite to PostgreSQL for production
+- [x] Migrate database from SQLite to PostgreSQL for production
 - [ ] Add authentication (JWT)
 - [ ] Add automated tests (pytest)
 - [ ] Separate rescue/release data into its own table
